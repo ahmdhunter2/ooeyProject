@@ -2,6 +2,7 @@ import Image from "next/image";
 import CookieBlob from "./components/CookieBlob";
 import { AddButton, CartButton, CartProvider } from "./components/Cart";
 import Reveal from "./components/Reveal";
+import Hero from "./components/Hero";
 
 /* ------------------------------------------------------------------ */
 /*  Content (placeholder flavours & prices: swap with the client's)   */
@@ -90,107 +91,6 @@ function Header() {
         </div>
       </div>
     </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="hero container" aria-label="أووي!">
-      {/* Main card */}
-      <div className="card hero__main">
-        <span className="hero__eyebrow">
-          <i className="dot" /> مخبوزة النهاردة الصبح
-        </span>
-
-        <h1 className="hero__word" aria-label="أووووي!">
-          <span className="hero__word-a">أووو</span>
-          <span className="hero__word-b">وي!</span>
-        </h1>
-
-        <div className="hero__product">
-          <span className="hero__burst" aria-hidden="true">
-            <i /> <i /> <i />
-          </span>
-          <Image
-            src="/images/tins.webp"
-            alt="علب كوكيز أووي دبل فادج مع قطعتين كوكي"
-            width={1393}
-            height={1129}
-            priority
-            sizes="(max-width: 900px) 86vw, 560px"
-          />
-          <span className="price-badge">
-            <small>تبدأ من</small>
-            <b>٥٥</b>
-            <small>ج.م</small>
-          </span>
-        </div>
-
-        <div className="hero__foot">
-          <p className="hero__lead">
-            كوكيز طرية من جوه، مقرمشة من بره، ومليانة شوكولاتة لحد آخر قضمة.
-          </p>
-          <div className="hero__rating">
-            <span className="paren">(</span>
-            <div>
-              <b>٤٫٩</b>
-              <small>+٣٠٠٠ تقييم</small>
-            </div>
-            <span className="paren">)</span>
-          </div>
-          <div className="hero__thumbs" aria-hidden="true">
-            <span className="thumb thumb--active">
-              <img src="/images/cookies.webp" alt="" />
-            </span>
-            <span className="thumb">
-              <img src="/images/bag-cup.webp" alt="" />
-            </span>
-            <span className="thumb">
-              <img src="/brand/mascot.svg" alt="" />
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Gift card */}
-      <a href="#gifts" className="card hero__side hero__gift">
-        <h2 className="side__title">هدية؟</h2>
-        <p className="side__sub">شنطة أووي جاهزة تتهادى</p>
-        <Image
-          className="hero__gift-img"
-          src="/images/bag-cup.webp"
-          alt="شنطة هدايا أووي وكوباية"
-          width={1535}
-          height={1024}
-          sizes="(max-width: 900px) 70vw, 300px"
-        />
-        <span className="btn btn--ink side__btn">
-          اكتشف الهدايا <Arrow />
-        </span>
-        <span className="side__sticker">
-          <img src="/brand/mascot.svg" alt="" width={72} height={72} />
-        </span>
-      </a>
-
-      {/* Daily card */}
-      <a href="#menu" className="card hero__side hero__daily">
-        <h2 className="side__title">كل يوم</h2>
-        <div className="hero__daily-img">
-          <Image
-            src="/images/cookies.webp"
-            alt="قطعتين كوكي دبل فادج"
-            width={369}
-            height={227}
-            sizes="(max-width: 900px) 70vw, 300px"
-          />
-          <CookieBlob color="var(--lime)" className="hero__daily-badge">
-            <b>٥٥</b>
-            <small>ج.م</small>
-          </CookieBlob>
-        </div>
-        <p className="side__sub">طازة من الفرن لحد باب بيتك</p>
-      </a>
-    </section>
   );
 }
 
