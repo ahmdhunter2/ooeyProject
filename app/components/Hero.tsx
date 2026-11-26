@@ -17,8 +17,6 @@ const crumbs = [
   { src: "crumb-2", l: 88, t: 34, w: 10, r: 40, d: 80 },
   { src: "crumb-3", l: 22, t: 8, w: 6, r: 0, d: 20 },
   { src: "crumb-4", l: 78, t: 44, w: 6, r: 0, d: 120 },
-  { src: "crumb-5", l: 8, t: 46, w: 4.5, r: 0, d: 60 },
-  { src: "crumb-6", l: 95, t: 20, w: 4, r: 0, d: 100 },
 ];
 
 function Arrow({ dir }: { dir: "prev" | "next" }) {
@@ -76,12 +74,10 @@ export default function Hero() {
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
-      <div className="hx__bg" aria-hidden="true" />
-
       <div className="container hx__wrap">
         <div className="hx__card">
           <svg className="hx__pillow" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M46 64C300 10 700 10 954 64Q1000 74 1000 122V398Q1000 446 954 456C700 510 300 510 46 456Q0 446 0 398V122Q0 74 46 64Z" />
+            <path d="M40 42C300 14 700 14 960 42Q1000 47 1000 90V430Q1000 473 960 478C700 506 300 506 40 478Q0 473 0 430V90Q0 47 40 42Z" />
           </svg>
 
           {/* curved headline */}
@@ -92,9 +88,9 @@ export default function Hero() {
               <br />
               تقول <span>أووي!</span>
             </span>
-            <svg viewBox="0 24 1200 262" aria-hidden="true">
+            <svg viewBox="0 72 1200 228" aria-hidden="true">
               <defs>
-                <path id="hx-arc" d="M40 268 Q600 40 1160 268" />
+                <path id="hx-arc" d="M60 250 Q600 110 1140 250" />
               </defs>
               <text>
                 <textPath href="#hx-arc" startOffset="50%" textAnchor="middle">
@@ -107,14 +103,21 @@ export default function Hero() {
           </h1>
 
           <div className="hx__copy">
-            <p>
-              كوكيز طرية <br />
-              بتتخبز طازة <br />
-              كل يوم بحب
+            <span className="hx__eyebrow">مخبوزة طازة كل يوم</span>
+            <p className="hx__lead">
+              كوكيز طرية من جوه،
+              <br />
+              مقرمشة من بره.
             </p>
-            <a href="#menu" className="btn hx__cta">
-              اطلب دلوقتي
-            </a>
+            <p className="hx__sub">زبدة طبيعية وشوكولاتة بلجيكي، بتتخبز كل صبح وبتوصلك لحد باب البيت.</p>
+            <div className="hx__actions">
+              <a href="#menu" className="btn hx__cta">
+                اطلب دلوقتي
+              </a>
+              <a href="#menu" className="hx__link">
+                المنيو
+              </a>
+            </div>
           </div>
 
           {/* product stage */}
@@ -122,12 +125,6 @@ export default function Hero() {
             <div className="hx__stage-inner">
               <img className="hx__box hx__box--closed" src="/images/hero/box-closed.webp" alt="" />
               <img className="hx__box hx__box--back" src="/images/hero/box-open.webp" alt="" />
-
-              <div className="hx__burst" aria-hidden="true">
-                {Array.from({ length: 8 }).map((_, k) => (
-                  <i key={k} style={{ ["--a" as string]: `${k * 45 - 90}deg`, ["--k" as string]: k }} />
-                ))}
-              </div>
 
               {crumbs.map((c) => (
                 <span
@@ -160,7 +157,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className={`hx__tag tone-${s.tone}`} key={s.key} aria-live="polite">
+          <div className="hx__tag" key={s.key} aria-live="polite">
             <span className="hx__tag-label">{s.label}</span>
             <b className="hx__tag-price">
               {s.price}
