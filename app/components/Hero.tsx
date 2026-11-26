@@ -5,9 +5,10 @@ import { AddButton } from "./Cart";
 
 /* Placeholder names / prices: replace with the client's real data. */
 const slides = [
-  { key: "mix", label: "الأكثر طلباً", name: "البوكس المشكّل", sub: "ريد فيلفت + دبل تشوكلت", price: "١٢٠", tone: "yellow" },
-  { key: "red", label: "طعم الشهر", name: "ريد فيلفت", sub: "شوكولاتة بيضا وغامقة", price: "٦٥", tone: "pink" },
+  { key: "mix", label: "الأكثر طلباً", name: "البوكس المشكّل", sub: "٣ قطع من كل الطعوم", price: "١٧٥", tone: "yellow" },
+  { key: "classic", label: "الأصلية", name: "كلاسيك تشوكلت تشيب", sub: "زبدة بنية وقطع شوكولاتة", price: "٥٥", tone: "lavender" },
   { key: "choc", label: "لعشاق الشوكولاتة", name: "دبل تشوكلت", sub: "كاكاو غامق وشوكولاتة بيضا", price: "٦٥", tone: "lime" },
+  { key: "red", label: "طعم الشهر", name: "ريد فيلفت", sub: "شوكولاتة بيضا وغامقة", price: "٦٥", tone: "pink" },
 ] as const;
 
 const crumbs = [
@@ -144,15 +145,15 @@ export default function Hero() {
                 </span>
               ))}
 
+              {/* fixed floating stack: bottom → top */}
+              <span className="ck ck--classic">
+                <img src="/images/hero/cookie-classic.webp" alt="كوكي كلاسيك تشوكلت تشيب" />
+              </span>
               <span className="ck ck--choc">
-                <span className="ck__float">
-                  <img src="/images/hero/cookie-choc.webp" alt="كوكي دبل تشوكلت" />
-                </span>
+                <img src="/images/hero/cookie-choc.webp" alt="كوكي دبل تشوكلت" />
               </span>
               <span className="ck ck--red">
-                <span className="ck__float">
-                  <img src="/images/hero/cookie-red.webp" alt="كوكي ريد فيلفت" />
-                </span>
+                <img src="/images/hero/cookie-red.webp" alt="كوكي ريد فيلفت" />
               </span>
 
               <img className="hx__box hx__box--front" src="/images/hero/box-front.webp" alt="علبة أووي مفتوحة والكوكيز طالعة منها" />
